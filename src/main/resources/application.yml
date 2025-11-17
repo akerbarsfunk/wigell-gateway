@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: wigell-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: wigell-repairs
+              uri: http://wigell-repairs:5555
+              predicates:
+                - Path=/api/wigellrepairs/**
+              filters:
+                - StripPrefix=0
+            - id: wigell-travels
+              uri: http://wigell-travels:8585
+              predicates:
+                - Path=/api/wigelltravels/**
+              filters:
+                - StripPrefix=0
+            - id: wigell-padel
+              uri: http://wigell-padel:7575
+              predicates:
+                - Path=/api/wigellpadel/**
+              filters:
+                - StripPrefix=0
+            - id: wigell-gym
+              uri: http://wigell-gym:6565
+              predicates:
+                - Path=/api/wigellgym/**
+              filters:
+                - StripPrefix=0
+server:
+  port: 4545
